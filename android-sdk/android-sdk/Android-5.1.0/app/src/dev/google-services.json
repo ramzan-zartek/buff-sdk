@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "494427819289",
+    "project_id": "buffup-qa",
+    "storage_bucket": "buffup-qa.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:494427819289:android:992ed39b31f1f797ab4988",
+        "android_client_info": {
+          "package_name": "com.buffup.app.dev"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "494427819289-9d3kp84dtohnjmq2tiodr8tr1nhrujvl.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBJEbSXcLJHTb-2d3BwJzvajJgc_zIHEcg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "494427819289-9d3kp84dtohnjmq2tiodr8tr1nhrujvl.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

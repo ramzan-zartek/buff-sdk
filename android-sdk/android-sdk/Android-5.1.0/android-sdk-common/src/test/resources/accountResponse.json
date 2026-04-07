@@ -1,0 +1,19 @@
+{
+  "data": {
+    "id": 0,
+    "first_name": "testFirstName",
+    "last_name": "testLastName",
+    "username": "testUsername",
+    "email": "testEmail",
+    "photo": "testPhoto",
+    "global_rank": 10,
+    "points": 9,
+    "locale": "en",
+    "public": true,
+    "following": 8,
+    "followers": 7,
+    "follow_requests": 6,
+    "favorite_sport": "testSport",
+    "favorite_team": "testTeam"
+  }
+}

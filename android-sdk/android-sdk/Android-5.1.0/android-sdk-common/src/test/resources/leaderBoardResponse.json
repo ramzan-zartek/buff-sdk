@@ -1,0 +1,46 @@
+{
+  "data": {
+    "ranking": [
+      {
+        "id": 1,
+        "rank": 1,
+        "username": "testUsername1",
+        "photo": "testPhoto1",
+        "first_name": "testFirstName1",
+        "last_name": "testLastName1",
+        "locale": "en"
+      },
+      {
+        "id": 2,
+        "rank": 2,
+        "username": "testUsername2",
+        "photo": "testPhoto2",
+        "first_name": "testFirstName2",
+        "last_name": "testLastName2",
+        "locale": "en"
+      },
+      {
+        "id": 3,
+        "rank": 3,
+        "username": "testUsername3",
+        "photo": "testPhoto3",
+        "first_name": "testFirstName3",
+        "last_name": "testLastName3",
+        "locale": "en"
+      }
+    ],
+    "user_ranking": {
+      "id": 3,
+      "rank": 3,
+      "username": "me",
+      "photo": "mePhoto",
+      "first_name": "meFirstName",
+      "last_name": "meLastName",
+      "locale": "en"
+    }
+  },
+  "metadata": {
+    "previous": null,
+    "next": null
+  }
+}

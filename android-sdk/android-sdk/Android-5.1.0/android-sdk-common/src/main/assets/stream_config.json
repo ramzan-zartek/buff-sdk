@@ -1,0 +1,31 @@
+{
+  "streamConfig": {
+    "streamId": "-1",
+    "config": {
+      "hideMenu": true,
+      "hideProfilePicture": true,
+      "allowProfileEdit": true,
+      "resolveVotableAfter": 5,
+      "playVotableSound": true,
+      "votableSound": "https://buffup-public.s3.eu-west-2.amazonaws.com/webSDK/assets/buff.mp3",
+      "allowGamePoints": true,
+      "renderSportBuffUI": true,
+      "useLiveVoting": true
+    },
+    "positionConfig": [
+      {
+        "platform": "ANDROID",
+        "votablePosition": "POSITION_LEFT",
+        "votableVerticalOffset": 0,
+        "votableHorizontalOffset": 0,
+        "leaderboardPosition": "POSITION_RIGHT",
+        "leaderboardVerticalOffset": 0,
+        "leaderboardHorizontalOffset": 0,
+        "draggableLeaderboard": false
+      }
+    ],
+    "onboard": {
+      "welcomeBuffId": "-2"
+    }
+  }
+}

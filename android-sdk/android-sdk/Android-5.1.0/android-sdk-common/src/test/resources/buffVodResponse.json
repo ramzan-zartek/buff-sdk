@@ -1,0 +1,24 @@
+{
+  "data": [
+    {
+      "id": 0,
+      "play_at": 10,
+      "resolve_at": 11,
+      "expire_at": 12,
+      "type": 1,
+      "participation_points": 33
+    },
+    {
+      "id": 1,
+      "play_at": 20,
+      "resolve_at": 21,
+      "expire_at": 22,
+      "type": 1,
+      "participation_points": 44
+    }
+  ],
+  "metadata": {
+    "previous": "previous",
+    "next": "next"
+  }
+}

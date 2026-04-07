@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The duration (in milliseconds) of sdk animations -->
+    <integer name="animTime_questionCardTranslationX">500</integer>
+    <integer name="animTime_questionCardHeight">500</integer>
+    <integer name="animTime_questionOptionsReveal">1000</integer>
+    <integer name="animTime_questionOptionsFlip">1000</integer>
+    <integer name="animTime_questionOptionStateSlideIn">200</integer>
+    <integer name="animTime_questionOptionStateSlideOut">200</integer>
+    <integer name="animTime_questionOptionStateSlideOutDelay">2500</integer>
+    <integer name="animTime_sliderReportAnswerTextTransitionDuration">1000</integer>
+</resources>

@@ -1,0 +1,36 @@
+<resources>
+
+    <declare-styleable name="BuffView">
+        <attr name="buffsVisibility" format="enum">
+            <enum name="gone" value="0" />
+            <enum name="left" value="1" />
+            <enum name="right" value="2" />
+            <enum name="center" value="3" />
+        </attr>
+        <attr name="buffsSideMargin" format="float" />
+        <attr name="buffsBottomMargin" format="float" />
+        <attr name="menuHorizontalAlignment" format="enum">
+            <enum name="gone" value="0" />
+            <enum name="left" value="1" />
+            <enum name="right" value="2" />
+            <enum name="center" value="3" />
+        </attr>
+        <attr name="menuVerticalAlignment" format="enum">
+            <enum name="gone" value="0" />
+            <enum name="top" value="1" />
+            <enum name="bottom" value="2" />
+            <enum name="center" value="3" />
+        </attr>
+        <attr name="menuTopMargin" format="float" />
+        <attr name="menuSideMargin" format="float" />
+    </declare-styleable>
+
+    <declare-styleable name="BaseContainerHeaderButton">
+        <attr name="boardSelected" format="boolean" />
+    </declare-styleable>
+
+    <declare-styleable name="BuffProgressView">
+        <attr name="buffProgressColor" format="color" />
+    </declare-styleable>
+
+</resources>

@@ -1,0 +1,65 @@
+{
+  "welcomeBuff": {
+    "buffId": "-2",
+    "question": {
+      "localisations": [
+        {
+          "language": "en",
+          "text": "Want to win prizes? Top the leaderboard. Ready to play?",
+          "imageUrl": null
+        }
+      ]
+    },
+    "answers": [
+      {
+        "content": {
+          "localisations": [
+            {
+              "language": "en",
+              "text": "Yes!",
+              "imageUrl": "https://buffup-api-staging.s3.eu-west-1.amazonaws.com/clients/6/answers/ddcffb11-93db-473b-8fdd-ea986d83c7c5/original.png"
+            }
+          ]
+        },
+        "backgroundColor": "#000000",
+        "textColor": "#ffffff"
+      },
+      {
+        "content": {
+          "localisations": [
+            {
+              "language": "en",
+              "text": "Let's go!",
+              "imageUrl": "https://buffup-api-staging.s3.eu-west-1.amazonaws.com/clients/6/answers/ab807cc2-3dad-4230-9862-dd7f91106590/original.png"
+            }
+          ]
+        },
+        "backgroundColor": "#000000",
+        "textColor": "#ffffff"
+      },
+      {
+        "content": {
+          "localisations": [
+            {
+              "language": "en",
+              "text": "Maybe later...",
+              "imageUrl": "https://buffup-api-staging.s3.eu-west-1.amazonaws.com/clients/6/answers/3705603f-52c3-498e-8ebf-7381c9b215ea/original.png"
+            }
+          ]
+        },
+        "backgroundColor": "#000000",
+        "textColor": "#ffffff"
+      }
+    ],
+    "authorName": {
+      "localisations": [
+        {
+          "language": "en",
+          "text": "DreamHack",
+          "imageUrl": "https://buffup-api-staging.s3.eu-west-1.amazonaws.com/clients/6/authors/%25%21d%28string%3Dec8f2d79-fcf6-4ac4-975f-50b85c06354f%29/photo/original.png"
+        }
+      ]
+    },
+    "points": 2
+  }
+}

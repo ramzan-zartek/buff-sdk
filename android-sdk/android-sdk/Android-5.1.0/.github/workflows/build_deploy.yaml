@@ -1,0 +1,90 @@
+name: Android Deployment
+
+on:
+  push:
+    branches:
+      - qa
+    tags:
+      - 'v*.*.*-beta'
+      # - 'v*.*.*'
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Checkout Repo
+        uses: actions/checkout@v3
+
+      - name: Set up JDK
+        uses: actions/setup-java@v3
+        with:
+          distribution: 'temurin'
+          java-version: 17
+
+      - name: Setup Gradle
+        uses: gradle/gradle-build-action@v2
+
+      # - name: Gradle Detekt
+      #   run: ./gradlew detekt
+
+      # - name: Gradle Test
+      #   run: ./gradlew test
+
+      - name: Add SHORT_SHA
+        run: echo "SHORT_SHA=`echo ${GITHUB_SHA} | cut -c1-8`" >> $GITHUB_ENV
+
+      - name: Install apk signer
+        run: |
+          sudo apt-get install -y apksigner
+
+      - name: Gradle Build Dev
+        if: endsWith(github.ref, 'beta')
+        run: ./gradlew app:assembleDevRelease
+
+      - name: Gradle Build Stage
+        if: startsWith(github.ref, 'refs/heads/qa')
+        run: ./gradlew app:assembleStagingRelease
+
+      - name: Sign Dev apk
+        if: endsWith(github.ref, 'beta')
+        env:
+          KEYSTORE_PATH: config/keystore/buff.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          UNSIGNED_APK_PATH: app/build/outputs/apk/dev/release/app-dev-release-unsigned.apk
+          SIGNED_APK_PATH: app/build/outputs/apk/dev/release/app-dev-release-signed.apk
+        run: |
+          apksigner sign --ks $KEYSTORE_PATH --ks-pass pass:$KEYSTORE_PASSWORD --key-pass pass:$KEY_PASSWORD --ks-key-alias $KEY_ALIAS --out $SIGNED_APK_PATH $UNSIGNED_APK_PATH
+
+      - name: Sign Staging apk
+        if: startsWith(github.ref, 'refs/heads/qa')
+        env:
+          KEYSTORE_PATH: config/keystore/buff.jks
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          UNSIGNED_APK_PATH: app/build/outputs/apk/staging/release/app-staging-release-unsigned.apk
+          SIGNED_APK_PATH: app/build/outputs/apk/staging/release/app-staging-release-signed.apk
+        run: |
+          apksigner sign --ks $KEYSTORE_PATH --ks-pass pass:$KEYSTORE_PASSWORD --key-pass pass:$KEY_PASSWORD --ks-key-alias $KEY_ALIAS --out $SIGNED_APK_PATH $UNSIGNED_APK_PATH 
+
+      - name: Upload APK to Firebase Dev Project
+        if: endsWith(github.ref, 'beta')
+        uses: wzieba/Firebase-Distribution-Github-Action@v1
+        with:
+          releaseNotes: "New Dev Release - ${{ env.SHORT_SHA }}"
+          groups: Buffup
+          serviceCredentialsFileContent: ${{ secrets.FIREBASE_AUTH_FILE }}
+          appId: ${{ secrets.FIREBASE_DEV_APP_ID }}
+          file: app/build/outputs/apk/dev/release/app-dev-release-signed.apk
+
+      - name: Upload APK to Firebase
+        uses: wzieba/Firebase-Distribution-Github-Action@v1
+        if: startsWith(github.ref, 'refs/heads/qa')
+        with:
+          releaseNotes: "New QA Release - ${{ env.SHORT_SHA }}"
+          groups: Buffup
+          serviceCredentialsFileContent: ${{ secrets.FIREBASE_AUTH_FILE }}
+          appId: ${{ secrets.FIREBASE_STAGING_APP_ID }}
+          file: app/build/outputs/apk/staging/release/app-staging-release-signed.apk

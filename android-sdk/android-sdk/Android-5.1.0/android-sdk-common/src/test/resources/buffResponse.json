@@ -1,0 +1,80 @@
+{
+  "data": {
+    "id": 0,
+    "client_id": 1,
+    "stream_id": 2,
+    "duration": 10,
+    "priority": 3,
+    "expire_at": 10,
+    "expires_at": "2020-07-06T17:00:05.979162Z",
+    "created_at": "2020-07-06T17:00:05.979162Z",
+    "author": {
+      "first_name": "testFirstName",
+      "last_name": "testLastName"
+    },
+    "question": "testQuestion",
+    "answers": [
+      {
+        "id": 1,
+        "buff_id": 0,
+        "title": "testTitle1",
+        "image": {
+          "0": {
+            "id": "testId0",
+            "key": "testKey0",
+            "lastModified": "2020-06-05 14:04:19 +0000 UTC",
+            "url": "testUrl0"
+          },
+          "1": {
+            "id": "testId1",
+            "key": "testKey1",
+            "lastModified": "2020-06-05 14:04:19 +0000 UTC",
+            "url": "testUrl1"
+          },
+          "2": {
+            "id": "testId2",
+            "key": "testKey2",
+            "lastModified": "2020-06-05 14:04:19 +0000 UTC",
+            "url": "testUrl2"
+          }
+        },
+        "bg_color": "000000",
+        "fg_color": "FFFFFF"
+      },
+      {
+        "id": 2,
+        "buff_id": 0,
+        "title": "testTitle2",
+        "image": {
+          "0": {
+            "id": "testId0",
+            "key": "testKey0",
+            "lastModified": "2020-06-05 14:04:19 +0000 UTC",
+            "url": "testUrl0"
+          },
+          "1": {
+            "id": "testId1",
+            "key": "testKey1",
+            "lastModified": "2020-06-05 14:04:19 +0000 UTC",
+            "url": "testUrl1"
+          },
+          "2": {
+            "id": "testId2",
+            "key": "testKey2",
+            "lastModified": "2020-06-05 14:04:19 +0000 UTC",
+            "url": "testUrl2"
+          }
+        },
+        "bg_color": "000000",
+        "fg_color": "FFFFFF"
+      }
+    ],
+    "language": "en",
+    "participation_points": 100,
+    "public": true,
+    "replay": false,
+    "status": 3,
+    "status_text": "published",
+    "name": "BuffName"
+  }
+}

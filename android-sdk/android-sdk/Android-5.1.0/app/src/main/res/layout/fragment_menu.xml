@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingTop="20dp"
+    android:paddingBottom="20dp"
+    android:orientation="vertical">
+
+    <CheckBox
+        android:id="@+id/checkBoxEnable"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Enabled" />
+
+    <CheckBox
+        android:id="@+id/checkBoxShowUI"
+        android:layout_width="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_height="wrap_content"
+        android:text="Show UI" />
+
+    <CheckBox
+        android:id="@+id/checkBoxSnoozeBuffs"
+        android:layout_marginTop="10dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:checked="false"
+        android:text="Snooze buffs" />
+
+    <CheckBox
+        android:id="@+id/checkBoxUiCallback"
+        android:layout_marginTop="10dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:checked="false"
+        android:text="UI Callback" />
+
+    <CheckBox
+        android:id="@+id/checkBoxLoginCallback"
+        android:layout_marginTop="10dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:checked="false"
+        android:text="Login Callback" />
+
+    <LinearLayout
+        android:layout_marginTop="10dp"
+        android:layout_width="match_parent"
+        android:gravity="center_vertical"
+        android:layout_height="wrap_content">
+
+        <TextView
+            android:text="Buff Volume"
+            android:layout_marginStart="7dp"
+            android:textColor="@color/black"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <SeekBar
+            android:id="@+id/volumeSeekBar"
+            android:layout_width="150dp"
+            android:layout_marginStart="20dp"
+            android:layout_height="wrap_content"
+            android:checked="false"
+            android:max="4"
+            android:progress="0"/>
+
+    </LinearLayout>
+
+    <Button
+        android:id="@+id/anonymousLoginButton"
+        android:background="?colorAccent"
+        android:textColor="@color/white"
+        android:layout_marginTop="10dp"
+        android:layout_marginStart="7dp"
+        android:minHeight="0dp"
+        android:padding="10dp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAllCaps="false"
+        android:text="Login Anonymously"/>
+
+</LinearLayout>

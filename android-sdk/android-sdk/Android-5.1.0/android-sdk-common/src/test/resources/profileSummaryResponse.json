@@ -1,0 +1,16 @@
+{
+  "data": {
+    "username": "testUsername",
+    "first_name": "firstName",
+    "last_name": "lastName",
+    "favorite_sport": "favoriteSport",
+    "favorite_team": "favoriteTeam",
+    "photo": "testPhoto",
+    "points": 10,
+    "rank": 1,
+    "total_buffs": 20,
+    "total_buffs_played": 30,
+    "total_buffs_correct": 40,
+    "total_buffs_resolvable": 50
+  }
+}

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+        xmlns:app="http://schemas.android.com/apk/res-auto"
+        android:id="@+id/frameLayout"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#000">
+
+    <LinearLayout
+            android:id="@+id/linearLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+        <com.google.android.exoplayer2.ui.PlayerView
+                android:id="@+id/playerView"
+                android:layout_width="match_parent"
+                android:layout_height="300dp"
+                app:resize_mode="zoom"
+                app:use_controller="true" />
+
+        <FrameLayout
+                android:id="@+id/buffContainer"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1">
+
+            <com.buffup.sdk.ui.ChatView
+                    android:id="@+id/chatView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+            <com.buffup.sdk.ui.BuffView
+                    android:id="@+id/buffView"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+        </FrameLayout>
+
+    </LinearLayout>
+
+    <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/threeDotMenu"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="top|end"
+            android:paddingStart="10dp"
+            android:paddingTop="40dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="40dp"
+            android:visibility="gone"
+            app:srcCompat="@drawable/ic_three_dot_menu" />
+
+</FrameLayout>

@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "417332973301",
+    "project_id": "buffupredapp-android",
+    "storage_bucket": "buffupredapp-android.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:417332973301:android:efeac52f41d3de03bfffbc",
+        "android_client_info": {
+          "package_name": "com.buffup.app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "417332973301-41gmf3cob3ahq9io3t97f6gsujpcrei9.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBvf1eE0p6lFsv0QDfcpZzNaTGvctap6Z4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "417332973301-41gmf3cob3ahq9io3t97f6gsujpcrei9.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

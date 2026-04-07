@@ -1,0 +1,20 @@
+{
+  "data": [
+    {
+      "id": 1,
+      "title": "testTitle",
+      "description": "testDescription",
+      "url": "testUrl",
+      "start_at": "2020-06-15T09:00:04Z",
+      "end_at": "2020-06-15T09:00:04Z",
+      "background": [
+        "background"
+      ],
+      "logo": "logo"
+    }
+  ],
+  "metadata": {
+    "next": null,
+    "previous": null
+  }
+}

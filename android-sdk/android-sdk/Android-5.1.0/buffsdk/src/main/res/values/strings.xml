@@ -1,0 +1,184 @@
+<?xml version="1.0"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Answer -->
+    <string name="answer_yourPick">YOUR PICK</string>
+    <string name="answer_winner">WINNER</string>
+
+    <!-- Assets -->
+    <string name="assets_avatar">Avatar</string>
+
+    <!-- Auth -->
+    <string name="auth_continueWithEmail">Continue with email</string>
+    <string name="auth_termsAndPolicy">By continuing, you agree to the following Terms of Service and Privacy Policy</string>
+    <string name="auth_sendingPasscode" tools:ignore="TypographyEllipsis">Sending your passcode...</string>
+    <string name="auth_verifyingPasscode">Verifying your passcode…</string>
+    <string name="auth_enterPasscode">Enter your passcode</string>
+    <string name="auth_sentOTP">We’ve sent your one-time passcode to %1$s</string>
+    <string name="auth_resendPasscode">Resend passcode</string>
+    <string name="auth_errors.invalidPasscode">Your passcode is invalid or has expired.</string>
+    <string name="auth_welcomeTitle">Welcome to Sport Buff</string>
+    <string name="auth_chooseNameAndPicture">Choose name &amp; profile picture</string>
+    <string name="auth_signUpToEarn">to earn points and win prizes.</string>
+    <string name="auth_emailSent">Email sent</string>
+    <string name="auth_continueWithClient">Login</string>
+
+    <!-- Buff -->
+    <string name="buff_thanksForVoting">Thanks for voting!</string>
+    <string name="buff_incorrect">Incorrect!</string>
+    <string name="buff_correct">Correct</string>
+    <string name="buff_averageRating">Average rating %1$.1f</string>
+    <string name="buff_positiveVotePointsFormat">+%1$dpts</string>
+    <string name="buff_niceWork">Nice work!</string>
+    <string name="buff_niceTry">Nice try!</string>
+    <string name="buff_plusPoints">+%1$d</string>
+    <string name="buff_bonusTimePoint">Bonus time point</string>
+    <string name="buff_bonusTimePoints">Bonus time points</string>
+    <string name="buff_incorrectAnswer">Incorrect Answer</string>
+    <string name="buff_hurryUp">⏰ Hurry… time\'s almost up!</string>
+    <string name="buff_quiz">Quiz</string>
+    <string name="buff_prediction">Prediction</string>
+    <string name="buff_poll">Poll</string>
+    <string name="buff_vote">Vote</string>
+    <string name="buff_slider">Slider</string>
+    <string name="buff_rating">Star rating</string>
+    <string name="buff_results">%1$s results</string>
+
+    <!-- Emoji Slider -->
+    <string name="emojiSlider_slideToPlay">Slide To Play</string>
+    <string name="emojiSlider_mostCommon">Most common answer</string>
+
+    <!-- Error -->
+    <string name="error_validEmail">Please enter a valid email.</string>
+    <string name="error_unknown">"Sorry, there was an error"</string>
+
+    <!-- Friends -->
+    <string name="friends_playWithFriends">Play with Friends</string>
+    <string name="friends_joinGroup">Join Group</string>
+    <string name="friends_inviteFriends">Invite your friends:</string>
+    <string name="friends_shareCodeWithFriends">Share this invite code with friends:</string>
+    <string name="friends_inviteCode">Invite code:</string>
+    <string name="friends_waitingFriendsToJoin" tools:ignore="TypographyEllipsis">Waiting for friends to join you...</string>
+    <string name="friends_myGroupName">Your group (%1$s)</string>
+    <string name="friends_codeValidationFailed">Invalid code, try again.</string>
+    <string name="friends_joinFriendsTitle">Join your friend\'s group</string>
+    <string name="friends_joinFriendsInviteCode">Please enter an invite code below to join your friend\'s group.</string>
+    <string name="friends_leaveGroup">Leave Group</string>
+    <string name="friends_joinAnotherGroup">Leave group?</string>
+    <string name="friends_leaveGroupConfirmation">Are you sure you want to leave?</string>
+    <string name="friends_deleteGroupConfirmation">Your friends will also be removed when this group is deleted</string>
+    <string name="friends_leaveFriendsGroupConfirmation">You\'re currently in a group, leave now?</string>
+    <string name="friends_leaveMyGroupConfirmation">You\'re currently in a group. You must delete this group before joining another.</string>
+    <string name="friends_createGroup">Create Group</string>
+    <string name="friends_groupSettingsTitle">Group Settings</string>
+    <string name="friends_groupLock">Lock group</string>
+    <string name="friends_groupUnlock">Unlock group</string>
+    <string name="friends_deleteGroup">Delete group</string>
+    <string name="friends_leave">Leave</string>
+    <string name="friends_groupIsLocked">The group is locked</string>
+    <string name="friends_bulletList1">Buffs are better with friends</string>
+    <string name="friends_bulletList2">Easily create or join a group</string>
+    <string name="friends_bulletList3">Climb the ranks, beat your friends</string>
+    <string name="friends_groupMembershipTitle">Group membership:</string>
+    <string name="friends_findGroup">Find Group</string>
+    <string name="friends_unableToJoinGroup">Unable to join Group</string>
+    <string name="friends_scoreStats">%1$s: %2$s</string>
+    <string name="friends_refreshInviteCodeTitle">Refresh invite code</string>
+    <string name="friends_refreshInviteCodeDescription">This will generate a new invite code and your current code will be deactivated.</string>
+    <string name="friends_refreshInviteCodeButton">Refresh code</string>
+    <string name="friends_chat">Chat</string>
+    <string name="friends_removeUser">Remove user</string>
+    <string name="friends_removeUserDescription">Removing the user will permanently remove them from your friend group.</string>
+    <string name="friends_removeFromGroup">Remove from group</string>
+
+    <!-- General -->
+    <string name="general_friends">Friends</string>
+    <string name="general_leaderboard">Leaderboard</string>
+    <string name="general_profile">Profile</string>
+    <string name="general_settings">Settings</string>
+    <string name="general_numberFormat">%1$02d</string>
+    <string name="general_copy">Copy</string>
+    <string name="general_reset">Reset</string>
+    <string name="general_notNow">Not now</string>
+    <string name="general_yes">Yes</string>
+    <string name="general_delete">Delete</string>
+    <string name="general_copied">Copied</string>
+    <string name="general_okay">Okay</string>
+    <string name="general_back">Go back</string>
+    <string name="general_emailAddress">Email address</string>
+    <string name="general_termsOfService">Terms of Service</string>
+    <string name="general_privacyPolicy">Privacy Policy</string>
+    <string name="general_continue">Continue</string>
+    <string name="general_info">Info</string>
+    <string name="general_name">Name</string>
+    <string name="general_email">Email</string>
+    <string name="general_logout">Log out</string>
+    <string name="general_finish">Finish</string>
+    <string name="general_cancel">Cancel</string>
+    <string name="general_leave">Leave</string>
+    <string name="general_points">Points</string>
+    <plurals name="general_pointsFormat">
+        <item quantity="one">%1$d pt</item>
+        <item quantity="other">%1$d pts</item>
+    </plurals>
+    <string name="general_confirm">Confirm</string>
+    <string name="general_tryAgain">Please try again later</string>
+    <string name="general_you">You</string>
+
+    <!-- Leaderboard -->
+    <string name="leaderboard_waiting">Waiting for players to start playing Buffs…</string>
+    <string name="leaderboard_multiplePoints">%1$d points</string>
+    <string name="leaderboard_percentageText">Top\n%1$s\%%</string>
+    <string name="vip_unsupported">Go to Twitch to purchase and unlock this leaderboard.</string>
+    <string name="vip_unavailable">Leaderboard access is not available at this time.</string>
+
+    <!-- QR -->
+    <string name="qr_scanQRCode">Scan QR code</string>
+    <string name="qr_permissionTitle">Sport Buff needs to access your camera to scan a Sport Buff QR code.</string>
+    <string name="qr_scanQRCodeDescription">Scan the Sport Buff QR code from your TV to connect and play.</string>
+    <string name="qr_notValid">This is not a valid Sport Buff QR code.</string>
+    <string name="qr_enableCameraAccess">Enable camera access</string>
+    <string name="qr_scanQRWithAnotherDevice">Scan this QR code with another device to connect and play</string>
+    <string name="qr_sportbuffQRCode">Sport Buff QR code</string>
+
+    <!-- Settings -->
+    <string name="settings_snooze">Snooze Buffs</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_editUserTitle">Edit Profile</string>
+    <string name="settings_leaderboardSignupOffer">Sign up to win the League and play against your friends.</string>
+    <string name="settings_loginOrSignup">Log in or sign up</string>
+    <string name="settings_signUp">Sign up</string>
+    <string name="settings_sound">Sound</string>
+    <string name="settings_reactions">Reactions</string>
+    <string name="settings_edit">Edit</string>
+    <string name="settings_terms_and_policy">Terms of Service and Privacy Policy</string>
+
+    <!-- Stream Winners -->
+    <string name="streamWinners_youFinishedPercentage">You finished\nin Top %1$s\%%</string>
+    <string name="streamWinners_pointsFormat">%1$d Pts</string>
+    <string name="streamWinners_hereAreWinners">Here are the winners of this game!</string>
+    <string name="streamWinners_hereAreWinnersOfTheStream">Here are the winners of\nthe %1$s leaderboard \uD83C\uDFC6</string>
+    <string name="streamWinners_youFinished">You finished %1$s</string>
+
+    <!-- Validation -->
+    <string name="validation_minName">Name must be at least %1$d characters.</string>
+    <string name="validation_maxName">Name must be less than %1$d characters.</string>
+
+    <!-- Exit dialog -->
+    <string name="exit_areYouSureYouWantToLeaveTheStream">Are you sure you want to leave? Join again at any point by scanning a QR code.</string>
+    <string name="exit_leaveTheStream">Are you sure?</string>
+
+    <!-- Social share -->
+    <string name="socialShare_share">Share</string>
+    <string name="socialShare_topTheLeague">TOP THE LEAGUE</string>
+    <string name="socialShare_letsBuffNow">LET\'S BUFF NOW!</string>
+    <string name="socialShare_checkOutMyResults">CHECK OUT MY RESULTS</string>
+
+    <!-- Reactions -->
+    <string name="reaction_sendReaction">Send a reaction!</string>
+    <string name="reaction_reactions">Reactions</string>
+    <string name="reaction_signup">Sign Up to send a reaction</string>
+
+    <!-- Global chat -->
+    <string name="globalChat_slowModeIsOn">Please wait for %1$s more seconds before sending another message</string>
+    <string name="globalChat_moreMessagesBelow">More messages below</string>
+</resources>

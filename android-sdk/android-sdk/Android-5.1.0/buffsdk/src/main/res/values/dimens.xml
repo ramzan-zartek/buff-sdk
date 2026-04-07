@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="default_corner_radius_small">4dp</dimen>
+
+    <dimen name="leader_board_container_width">300dp</dimen>
+    <dimen name="leader_board_container_height">306dp</dimen>
+
+    <!-- COMPOSE DIMENS -->
+    <!-- Generic Components -->
+    <dimen name="material_card_elevation_default">4dp</dimen>
+    <dimen name="sponsor_content_vertical_alignment">8dp</dimen>
+    <!-- Stream Winner Buff -->
+    <!-- Leader Board -->
+</resources>

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="general_friends">دوست</string>
+    <string name="general_leaderboard">لیڈر بورڈز</string>
+    <string name="leaderboard_waiting">"کھلاڑیوں کا بوفس کھیلنا شروع ہونے کا انتظار ہے… "</string>
+    <string name="general_settings">ترتیبات</string>
+    <string name="settings_snooze">اسنوز بفس</string>
+    <string name="settings_language">زبان</string>
+    <string name="settings_default">(پہلے سے طے شدہ)</string>
+    <string name="settings_changeLanguage">زبان تبدیل کریں</string>
+    <string name="settings_editUserTitle">پروفائل میں ترمیم کریں</string>
+    <string name="buff_thanksForVoting">ووٹ دینے کا شکریہ</string>
+    <string name="buff_incorrect">"غلط جواب!"</string>
+    <string name="buff_correct">درست</string>
+    <string name="answer_yourPick">آپ کا انتخاب</string>
+    <string name="general_numberFormat">%1$d</string>
+</resources>

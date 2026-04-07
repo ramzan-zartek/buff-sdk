@@ -1,0 +1,356 @@
+import io.gitlab.arturbosch.detekt.Detekt
+
+apply plugin: 'com.android.library'
+apply plugin: 'kotlin-android'
+apply plugin: 'kotlin-parcelize'
+apply plugin: 'io.gitlab.arturbosch.detekt'
+apply plugin: 'maven-publish'
+apply plugin: 'androidx.navigation.safeargs'
+
+version = new File('config/release/version.txt').text
+group 'com.github.buffup'
+
+detekt {
+    toolVersion = "1.18.1"
+    buildUponDefaultConfig = true
+    // point to your custom config defining rules to run, overwriting default behavior
+    config = files("$rootDir/config/detekt/detekt.yml")
+    autoCorrect = true
+    reports {
+        html.enabled = true // observe findings in your browser with structure and code snippets
+        xml.enabled = true // checkstyle like format mainly for integrations like Jenkins
+    }
+}
+
+tasks.withType(Detekt).configureEach {
+    setSource(files(rootProject.projectDir))
+    exclude '**/resources/'
+    exclude '**/build/'
+}
+
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    kotlinOptions {
+        freeCompilerArgs += '-Xopt-in=kotlin.RequiresOptIn'
+        freeCompilerArgs += '-Xopt-in=kotlin.Experimental'
+        freeCompilerArgs += '-Xjvm-default=compatibility'
+        jvmTarget = "1.8"
+    }
+}
+
+android {
+    compileSdkVersion 32
+
+    defaultConfig {
+        minSdkVersion 21
+        targetSdkVersion 32
+        vectorDrawables.useSupportLibrary = true
+        consumerProguardFiles 'consumer-rules.pro'
+
+        buildConfigField("String", "VERSION_NAME", "\"${version.toString()}\"")
+        buildConfigField("String", "BASE_URL_FORMAT", "\"https://api.%s.buffup.net/\"")
+        buildConfigField("String", "BASE_RESOURCES_URL_FORMAT", "\"https://buffup-web-sdk.core.buffup.net/\"")
+        buildConfigField("String", "BASE_AUTH_URL_FORMAT", "\"https://api.%s.buffup.net/\"")
+        buildConfigField("String", "BASE_WEB_SOCKET_FORMAT", "\"wss://centrifugo.prod.buffup.net/connection/websocket?format=protobuf/\"")
+        buildConfigField("String", "PUB_NUB_SUBSCRIBE_KEY", "\"sub-c-c0c62d0f-e82a-455b-942e-46ac2e7a7408\"")
+        buildConfigField("String", "PUB_NUB_PUBLISH_KEY", "\"pub-c-9d741d04-4474-41fa-9bae-ba887b4238fa\"")
+    }
+
+    buildFeatures {
+        viewBinding true
+        compose true
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            consumerProguardFiles 'consumer-rules.pro'
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    composeOptions {
+        kotlinCompilerExtensionVersion = "1.4.4"
+    }
+
+    testOptions {
+        unitTests.returnDefaultValues = true
+    }
+
+    kotlinOptions { jvmTarget = "1.8" }
+
+    flavorDimensions "env"
+
+    productFlavors {
+
+        dev {
+            dimension "env"
+
+            buildConfigField "String", "AMPLITUDE_KEY", "\"f4b7e4e19f9033631b9500d8e771c83c\""
+
+            buildConfigField "String", "CLIENT_CONFIG_URL", "\"https://config.api.sandbox.buffup.net/\""
+
+            buildConfigField "String", "LIVE_API_URL", "\"https://api.sandbox.buffup.net/\""
+
+            buildConfigField "String", "LIVE_PROD_API_URL", "\"https://live.api.prod.buffup.net/\""
+
+            buildConfigField "String", "AUTH_API_URL", "\"https://api.sandbox.buffup.net/\""
+
+            buildConfigField "String", "BASE_WEB_SOCKET_FORMAT", "\"wss://centrifugo.prod.buffup.net/connection/websocket\""
+        }
+
+        staging {
+            dimension "env"
+
+            buildConfigField "String", "AMPLITUDE_KEY", "\"f4b7e4e19f9033631b9500d8e771c83c\""
+
+            buildConfigField "String", "CLIENT_CONFIG_URL", "\"https://config.api.qa.buffup.net/\""
+
+            buildConfigField "String", "LIVE_API_URL", "\"https://live.api.qa.buffup.net/\""
+
+            buildConfigField "String", "LIVE_PROD_API_URL", "\"https://live.api.prod.buffup.net/\""
+
+            buildConfigField "String", "AUTH_API_URL", "\"https://api.sandbox.buffup.net/\""
+
+            buildConfigField "String", "BASE_WEB_SOCKET_FORMAT", "\"wss://centrifugo.qa.buffup.net/connection/websocket?format=protobuf/\""
+        }
+
+        production {
+            dimension "env"
+
+            buildConfigField "String", "AMPLITUDE_KEY", "\"fd02eecd9b8396f1a75acc59c14dfad4\""
+
+            buildConfigField "String", "CLIENT_CONFIG_URL", "\"https://config.api.prod.buffup.net/\""
+
+            buildConfigField "String", "LIVE_API_URL", "\"https://api.sandbox.buffup.net/\""
+
+            buildConfigField "String", "LIVE_PROD_API_URL", "\"https://live.api.prod.buffup.net/\""
+
+            buildConfigField "String", "AUTH_API_URL", "\"https://api.sandbox.buffup.net/\""
+
+            buildConfigField "String", "BASE_WEB_SOCKET_FORMAT", "\"wss://centrifugo.prod.buffup.net/connection/websocket\""
+        }
+    }
+
+    sourceSets {
+        main {
+            java.srcDirs += '../android-sdk-common/src/main/java'
+            res.srcDirs += '../android-sdk-common/src/main/res'
+            assets.srcDirs += '../android-sdk-common/src/main/assets'
+        }
+        test {
+            java.srcDirs += '../android-sdk-common/src/test/java'
+            resources.srcDirs += '../android-sdk-common/src/test/resources'
+        }
+        androidTest {
+            java.srcDirs += '../android-sdk-common/src/androidTest/java'
+            resources.srcDirs += '../android-sdk-common/src/test/resources'
+        }
+    }
+    packagingOptions {
+        resources {
+            excludes += ['META-INF/DEPENDENCIES', 'META-INF/LICENSE', 'META-INF/LICENSE.txt', 'META-INF/license.txt', 'META-INF/NOTICE', 'META-INF/NOTICE.txt', 'META-INF/notice.txt', 'META-INF/ASL2.0', 'META-INF/proguard/coroutines.pro', 'META-INF/*.kotlin_module', 'DebugProbesKt.bin']
+        }
+        jniLibs {
+            useLegacyPackaging true
+        }
+    }
+    lint {
+        disable 'MissingTranslation'
+    }
+
+}
+
+ext {
+    gson_version = '2.8.7'
+    // Versions 2.7.0+ supports only Android 21+
+    retrofit_version = '2.9.0'
+    // Versions 3.13+ supports only Android 21+
+    logging_interceptor_version = '4.9.1'
+    pub_nub_version = '4.36.0'
+    threeten_version = '1.2.2'
+    timber_version = '5.0.0'
+    joda_version = '2.10.6'
+
+    datastore_version = '1.0.0'
+    material_version = '1.8.0'
+    exifinterface_version = '1.3.2'
+
+    app_compat_version = '1.5.1'
+    lifecycle_version = '2.2.0'
+    lifecycle_views_version = '2.5.1'
+    recycler_view_version = '1.2.1'
+    support_library_version = '28.0.0'
+    constraint_layout_version = '2.1.1'
+    viewmodel_version = '1.1.1'
+    coroutines_version = '1.6.2'
+    coroutines_android_version = '1.5.0'
+    amplitude_version = '2.39.5'
+    mock_web_server_version = '4.9.1'
+    // Versions 2.0+ require AndroidX
+    jwt_decode_version = '2.0.1'
+    coil_version = '2.2.0'
+    accompanist_version = '0.23.0'
+
+    compose_version = '1.2.1'
+    compose_navigation_version = '2.5.1'
+    compose_lifecycle_version = '2.5.1'
+    camera_version = '1.1.0'
+}
+
+dependencies {
+    implementation fileTree(dir: "libs", include: ["*.jar"])
+
+    implementation "org.jetbrains.kotlin:kotlin-stdlib:$kotlin_version"
+
+    // android
+    implementation "androidx.lifecycle:lifecycle-livedata-ktx:$lifecycle_views_version"
+    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:$lifecycle_views_version"
+    implementation "androidx.lifecycle:lifecycle-runtime-ktx:$lifecycle_views_version"
+
+    implementation 'androidx.emoji:emoji-appcompat:1.1.0'
+    implementation "androidx.datastore:datastore-preferences:$datastore_version"
+    implementation 'androidx.core:core-ktx:1.8.0'
+
+    implementation "androidx.compose.ui:ui:$compose_version"
+    implementation "androidx.compose.ui:ui-util:$compose_version"
+    // Tooling support (Previews, etc.)
+    debugImplementation "androidx.compose.ui:ui-tooling:$compose_version"
+    implementation "androidx.compose.ui:ui-tooling-preview:$compose_version"
+    implementation "androidx.constraintlayout:constraintlayout-compose:1.0.1"
+    // Foundation (Border, Background, Box, Image, Scroll, shapes, animations, etc.)
+    implementation "androidx.compose.foundation:foundation:$compose_version"
+    // Material Design
+    implementation "androidx.compose.material:material:$compose_version"
+    // Integration with activities
+    implementation 'androidx.activity:activity-compose:1.5.0'
+    // Integration with observables
+    implementation "androidx.compose.runtime:runtime-livedata:$compose_version"
+    // Integration with ViewModels
+    implementation "androidx.lifecycle:lifecycle-viewmodel-compose:$compose_lifecycle_version"
+    // Navigation
+    implementation "androidx.navigation:navigation-compose:$compose_navigation_version"
+    // Insets
+    implementation "com.google.accompanist:accompanist-insets:$accompanist_version"
+    // Placeholders
+    implementation "com.google.accompanist:accompanist-placeholder-material:$accompanist_version"
+    // Navigation
+    implementation "com.google.accompanist:accompanist-navigation-material:$accompanist_version"
+    implementation "com.google.accompanist:accompanist-systemuicontroller:$accompanist_version"
+    implementation "com.google.accompanist:accompanist-pager:$accompanist_version"
+
+
+    //noinspection GradleCompatible
+    implementation "androidx.appcompat:appcompat:$app_compat_version"
+    //noinspection GradleCompatible
+    implementation "com.google.android.material:material:$material_version"
+
+    // coroutines
+    implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:$coroutines_version"
+
+    // networking
+    implementation "com.google.code.gson:gson:$gson_version"
+    implementation "com.squareup.retrofit2:retrofit:$retrofit_version"
+    implementation "com.squareup.retrofit2:converter-gson:$retrofit_version"
+    implementation "com.squareup.retrofit2:converter-scalars:$retrofit_version"
+    implementation "com.squareup.retrofit2:converter-simplexml:$retrofit_version"
+    implementation "com.squareup.okhttp3:logging-interceptor:$logging_interceptor_version"
+
+    // pubnub chat
+    implementation "com.pubnub:pubnub-kotlin:7.4.0"
+    implementation "com.pubnub.components:chat-android:0.5.1"
+    implementation "com.pubnub:pubnub-memberships:0.2.0"
+
+    // centrifuge
+    implementation 'io.github.centrifugal:centrifuge-java:0.3.0'
+
+    // koin
+    implementation "io.insert-koin:koin-core:$koin_version"
+    implementation "io.insert-koin:koin-androidx-compose:$koin_version"
+
+    // date time
+    implementation "net.danlew:android.joda:$joda_version"
+
+    // timber
+    implementation "com.jakewharton.timber:timber:$timber_version"
+
+    // coil
+    implementation "io.coil-kt:coil-compose:$coil_version"
+    implementation "io.coil-kt:coil-gif:$coil_version"
+
+    // analytics
+    implementation "com.amplitude:android-sdk:$amplitude_version"
+
+    // lottie
+    def lottieVersion = "4.2.0"
+    implementation "com.airbnb.android:lottie-compose:$lottieVersion"
+
+    // other
+    implementation "com.auth0.android:jwtdecode:$jwt_decode_version"
+
+    // detekt
+    detekt "io.gitlab.arturbosch.detekt:detekt-formatting:$detekt_version"
+    detekt "io.gitlab.arturbosch.detekt:detekt-cli:$detekt_version"
+
+    implementation 'com.github.kenglxn.QRGen:android:3.0.1'
+
+    // tests
+    testImplementation 'androidx.arch.core:core-testing:2.1.0'
+    testImplementation "junit:junit:4.13.2"
+    testImplementation "io.mockk:mockk:1.10.0"
+    testImplementation "org.jetbrains.kotlinx:kotlinx-coroutines-test:1.6.2"
+    testImplementation "io.insert-koin:koin-test:$koin_version"
+    testImplementation "com.nhaarman.mockitokotlin2:mockito-kotlin:2.2.0"
+    testImplementation 'org.mockito:mockito-inline:3.12.4'
+    testImplementation "com.squareup.okhttp3:mockwebserver:$mock_web_server_version"
+    testImplementation "joda-time:joda-time:$joda_version"
+
+    // coroutines tests
+    testImplementation 'app.cash.turbine:turbine:0.6.0'
+
+    // Barcode model dependencies
+    implementation 'com.google.mlkit:barcode-scanning:17.1.0'
+
+    // CameraX dependencies
+    implementation "androidx.camera:camera-camera2:$camera_version"
+    implementation "androidx.camera:camera-lifecycle:$camera_version"
+    implementation "androidx.camera:camera-view:$camera_version"
+
+    androidTestImplementation 'androidx.test:rules:1.5.0'
+    implementation "androidx.browser:browser:1.4.0"
+    implementation "dev.shreyaspatil:capturable:1.0.3"
+}
+
+
+project.afterEvaluate {
+    publishing {
+        publications {
+            release(MavenPublication) {
+                groupId this.group
+                version this.version
+                artifactId 'buffsdk'
+
+                artifact("$buildDir/outputs/aar/buffsdk-production-release.aar")
+
+                pom.withXml {
+                    def dependenciesNode = asNode().appendNode('dependencies')
+
+                    // Iterate over the implementation dependencies (we don't want the test ones), adding a <dependency> node for each
+                    configurations.implementation.allDependencies.each {
+                        // Ensure dependencies such as fileTree are not included in the pom.
+                        if (it.name != 'unspecified') {
+                            def dependencyNode = dependenciesNode.appendNode('dependency')
+                            dependencyNode.appendNode('groupId', it.group)
+                            dependencyNode.appendNode('artifactId', it.name)
+                            dependencyNode.appendNode('version', it.version)
+                        }
+                    }
+
+                }
+            }
+        }
+    }
+}

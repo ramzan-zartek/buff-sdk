@@ -1,0 +1,20 @@
+{
+  "version": 3,
+  "artifactType": {
+    "type": "APK",
+    "kind": "Directory"
+  },
+  "applicationId": "com.buffup.app.dev",
+  "variantName": "devRelease",
+  "elements": [
+    {
+      "type": "SINGLE",
+      "filters": [],
+      "attributes": [],
+      "versionCode": 77,
+      "versionName": "4.0.4",
+      "outputFile": "app-dev-release.apk"
+    }
+  ],
+  "elementType": "File"
+}
